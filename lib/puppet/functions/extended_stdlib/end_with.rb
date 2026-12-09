@@ -12,7 +12,7 @@ Puppet::Functions.create_function(:'extended_stdlib::end_with') do
   #   end_with('hello', ['heaven', 'paradise']) => false
   dispatch :end_with do
     param 'String', :a_string
-    required_repeated_param 'Array[String]', :suffixes
+    param 'Array[String]', :suffixes
     return_type 'Boolean'
   end
 

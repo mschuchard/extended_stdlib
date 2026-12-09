@@ -1,3 +1,11 @@
+# 1.3.3 (Next)
+- Fix `imperative` function dependency construction and `defaults` validation when the input type is Hash.
+- Fix `end_with`, `start_with`, `product`, and `transpose` function parameter type declarations to match their implementations.
+- Validate nested Array elements in `transpose` and `product` functions at type checking instead of raising Ruby errors.
+- Support `https` scheme in `http_get` function and fail with `Puppet::Error` for non-2xx responses and connection failures.
+- Fix `powershell_version` fact failure when the Powershell version output cannot be parsed.
+- Confine `powershell_version` fact by `kernel` instead of the legacy `osfamily` fact.
+
 # 1.3.2
 - Return informative string for `subnet` fact value instead of `nil` when determinaion fails.
 - Fail faster for usage errors in `imperative` function.

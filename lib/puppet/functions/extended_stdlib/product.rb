@@ -2,7 +2,7 @@
 
 # Computes and returns all combinations of elements from all of the Arrays
 Puppet::Functions.create_function(:'extended_stdlib::product') do
-  # @param arrays One or more Arrays of which to compute the products. Issue with required_repeated_param in Puppet requires this to be nested Array.
+  # @param arrays A nested Array of one or more Arrays of which to compute the products.
   # @return [Array[Array]] The nested Array containing the product of the Arrays' elements.
   # @example Returns original Array if only one is specified.
   #   product([[0, 1, 2]]) => [[0, 1, 2]]
@@ -11,7 +11,7 @@ Puppet::Functions.create_function(:'extended_stdlib::product') do
   # @example Return the product of three Arrays.
   #   product([[0, 1, 2], [3, 4], [5, 6]]) => [[0, 3, 5], [0, 3, 6], [0, 4, 5], [0, 4, 6], [1, 3, 5], [1, 3, 6], [1, 4, 5], [1, 4, 6], [2, 3, 5], [2, 3, 6], [2, 4, 5], [2, 4, 6]]
   dispatch :product do
-    required_repeated_param 'Array', :arrays
+    param 'Array[Array, 1]', :arrays
     return_type 'Array[Array]'
   end
 

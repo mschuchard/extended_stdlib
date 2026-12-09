@@ -17,7 +17,7 @@
 function extended_stdlib::imperative(
   Variant[Hash, Array[Type[Resource], 2]] $resources,
   Optional[Pattern[/^[a-z]+$/]] $type = undef,
-  Optional[Hash] $defaults            = {},
+  Hash $defaults                      = {},
 ) >> Variant[Hash, Tuple] {
   # differentiate behavior based on $resources data type
   case $resources {
@@ -31,7 +31,7 @@ function extended_stdlib::imperative(
       $resource_names = keys($resources)
       # iterate through resource names and construe consecutive resource dependencies
       $resource_names.each |Integer $index, String $resource_name| {
-        if $index > 0 { Resource[$type[$resource_names[$index - 1]]] -> Resource[$type[$resource_name]] }
+        if $index > 0 { Resource[$type, $resource_names[$index - 1]] -> Resource[$type, $resource_name] }
       }
 
       # declare resources

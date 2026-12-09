@@ -14,7 +14,7 @@ Puppet::Functions.create_function(:'extended_stdlib::start_with') do
   #   start_with('hello', ['heaven', 'paradise']) => false
   dispatch :start_with do
     param 'String', :a_string
-    required_repeated_param 'Array[Variant[String, Regexp]]', :prefixes
+    param 'Array[Variant[String, Regexp]]', :prefixes
     return_type 'Boolean'
   end
 
